@@ -1,713 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Chandra Prakash Bathula - AI/ML Engineer, Adjunct Faculty at Saint Louis University, and Computer Vision researcher building production-ready machine learning systems."
-  />
-  <meta
-    name="keywords"
-    content="Chandra Prakash Bathula, AI Engineer, Machine Learning, Computer Vision, NLP, RAG, Agentic AI, PyTorch, Saint Louis University"
-  />
-  <meta name="author" content="Chandra Prakash Bathula" />
-  <meta name="theme-color" content="#006d77" />
-  <meta property="og:title" content="Chandra Prakash Bathula | AI/ML Engineer" />
-  <meta
-    property="og:description"
-    content="AI/ML Engineer, Adjunct Faculty, and Computer Vision researcher building practical machine learning systems."
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="Profile.jpeg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <title>Chandra Prakash Bathula | AI/ML Engineer</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
-    rel="stylesheet"
-  />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #f6f1e8;
-      --ink: #1f2a2e;
-      --muted: #4f5d62;
-      --paper: #fffdfa;
-      --brand: #006d77;
-      --brand-strong: #00535a;
-      --accent: #d95d39;
-      --line: #d6cfc3;
-      --glow: rgba(0, 109, 119, 0.16);
-      --radius: 16px;
-      --shadow-soft: 0 16px 42px rgba(31, 42, 46, 0.1);
-      --shadow-hard: 0 8px 20px rgba(31, 42, 46, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: "Space Grotesk", "Segoe UI", sans-serif;
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at 10% 10%, #ffe2bf 0%, transparent 36%),
-        radial-gradient(circle at 88% 18%, #d6efe4 0%, transparent 34%),
-        var(--bg);
-      min-height: 100vh;
-    }
-
-    .layout {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 20px 56px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 10;
-      margin-bottom: 24px;
-      backdrop-filter: blur(8px);
-    }
-
-    .topbar nav {
-      background: rgba(255, 253, 250, 0.88);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      box-shadow: var(--shadow-hard);
-      padding: 10px 18px;
-      overflow-x: auto;
-    }
-
-    .topbar ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      gap: 18px;
-      min-width: max-content;
-    }
-
-    .topbar a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.25s ease;
-    }
-
-    .topbar a:hover,
-    .topbar a:focus {
-      color: var(--brand-strong);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 96px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-soft);
-      padding: 24px;
-      animation: rise 0.8s ease both;
-    }
-
-    .photo {
-      width: 132px;
-      height: 132px;
-      border-radius: 26px;
-      object-fit: cover;
-      border: 3px solid #fff;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-      display: block;
-      margin-bottom: 18px;
-    }
-
-    .name {
-      margin: 0;
-      font-size: 1.5rem;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .role {
-      margin: 8px 0 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #e6f3ef;
-      color: var(--brand-strong);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .contact {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-
-    .contact a {
-      color: var(--brand-strong);
-      text-decoration: none;
-      border-bottom: 1px dotted transparent;
-      transition: border-color 0.25s ease;
-    }
-
-    .contact a:hover,
-    .contact a:focus {
-      border-color: var(--brand-strong);
-    }
-
-    .social {
-      margin-top: 18px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .social a {
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      color: var(--brand-strong);
-      background: #fff;
-      text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .social a:hover,
-    .social a:focus {
-      transform: translateY(-2px);
-      border-color: var(--brand);
-    }
-
-    .main {
-      display: grid;
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-soft);
-      padding: 24px;
-      animation: rise 0.7s ease both;
-    }
-
-    .card:nth-child(2) {
-      animation-delay: 0.05s;
-    }
-
-    .card:nth-child(3) {
-      animation-delay: 0.1s;
-    }
-
-    .card:nth-child(4) {
-      animation-delay: 0.15s;
-    }
-
-    .card:nth-child(5) {
-      animation-delay: 0.2s;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      margin: 0;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-      font-family: "Source Serif 4", Georgia, serif;
-      letter-spacing: 0.01em;
-    }
-
-    p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .hero {
-      display: grid;
-      gap: 16px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      font-family: "Source Serif 4", Georgia, serif;
-      letter-spacing: 0.01em;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      max-width: 74ch;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #fff0e8;
-      color: #8b3f26;
-      border: 1px solid #f2c7b7;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      padding: 6px 11px;
-      font-weight: 700;
-    }
-
-    .section-list {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 9px;
-      color: var(--muted);
-    }
-
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .item {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 1px 0 rgba(31, 42, 46, 0.03);
-    }
-
-    .item h3 {
-      font-size: 1.03rem;
-      margin-bottom: 4px;
-    }
-
-    .item .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
-
-    .skills {
-      display: grid;
-      gap: 12px;
-    }
-
-    .skills p strong {
-      color: var(--ink);
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .pill {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-    }
-
-    .actions {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .button-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      background: #e6f3ef;
-      color: var(--brand-strong);
-      border: 1px solid #b8dbd4;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .button-link:hover,
-    .button-link:focus {
-      background: #d8ede7;
-      transform: translateY(-1px);
-    }
-
-    .project-links {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-top: 18px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: #fff;
-      color: #111;
-      padding: 10px 14px;
-      border-radius: 8px;
-      z-index: 1000;
-      border: 1px solid var(--line);
-    }
-
-    .skip-link:focus {
-      left: 14px;
-      top: 12px;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 980px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        position: static;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .layout {
-        padding: 16px 12px 30px;
-      }
-
-      .topbar {
-        top: 8px;
-      }
-
-      .topbar nav {
-        padding: 8px 12px;
-      }
-
-      .card,
-      .sidebar {
-        padding: 18px;
-      }
-
-      .hero-title {
-        font-size: 1.7rem;
-      }
-
-      .photo {
-        width: 110px;
-        height: 110px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="layout">
-    <header class="topbar">
-      <nav aria-label="Section navigation">
-        <ul>
-          <li><a href="#summary">Summary</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#research">Research Interests</a></li>
-          <li><a href="#publications">Publications</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <div class="grid">
-      <aside class="sidebar" aria-label="Profile">
-        <img src="Profile.jpeg" alt="Portrait of Chandra Prakash Bathula" class="photo" width="132" height="132" fetchpriority="high" />
-        <h1 class="name">Chandra Prakash Bathula</h1>
-        <p class="role">AI/ML Engineer, Adjunct Faculty, and Computer Vision Researcher</p>
-
-        <div class="chip-row">
-          <span class="chip">Computer Vision</span>
-          <span class="chip">NLP</span>
-          <span class="chip">RAG Systems</span>
-          <span class="chip">Agentic AI</span>
-        </div>
-
-        <ul class="contact">
-          <li><strong>Email:</strong> <a href="mailto:chandraprakash.bathula@slu.edu">chandraprakash.bathula@slu.edu</a></li>
-          <li><strong>Location:</strong> St. Louis, MO</li>
-          <li><strong>Profiles:</strong> <a href="https://www.linkedin.com/in/chandra-prakash-bathula/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://medium.com/@ChandraPrakash-Bathula" target="_blank" rel="noopener noreferrer">Medium</a> | <a href="https://huggingface.co/ChandraPrakashBathula" target="_blank" rel="noopener noreferrer">HuggingFace</a></li>
-          <li><strong>Resume:</strong> <a href="Chandra_Prakash_Bathula__.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a></li>
-        </ul>
-
-        <div class="social" aria-label="Social links">
-          <a href="https://github.com/ChandraPrakash-Bathula" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/chandra-prakash-bathula/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://medium.com/@ChandraPrakash-Bathula" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium"><i class="fab fa-medium"></i></a>
-          <a href="https://huggingface.co/ChandraPrakashBathula" target="_blank" rel="noopener noreferrer" aria-label="HuggingFace" title="HuggingFace"><i class="fas fa-robot"></i></a>
-          <a href="https://scholar.google.com/citations?user=PuvoWIwAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-        </div>
-      </aside>
-
-      <main class="main" id="main-content">
-        <section class="card hero" id="summary" aria-label="Professional summary">
-         <span class="badge">Seeking AI PhD opportunities in Computer Vision and NLP, along with research assistantships | Open to AI/ML research and engineering roles</span>
-          <h2 class="hero-title">Building practical, scalable AI systems from research to deployment.</h2>
-          <p>
-            AI/ML engineer, researcher, and educator with hands-on experience across deep learning, vision transformers,
-            BERT, RAG, and agentic workflows. I build end-to-end systems from data and modeling to cloud deployment,
-            while mentoring graduate learners through practical, project-driven development.
-          </p>
-        </section>
-
-        <section class="card" id="research" aria-label="Research Interests">
-          <h2>Research Interests</h2>
-          <ul class="section-list">
-            <li><strong>Computer Vision</strong> — CNNs, Vision Transformers (ViT, Swin), object detection and segmentation</li>
-            <li><strong>Efficient Attention Mechanisms</strong> — sparse attention, linear transformers, and scalable self-attention for long-context modeling</li>
-            <li><strong>LLM Interpretability &amp; RAG Systems</strong> — retrieval-augmented generation, agentic workflows, and explainability of large language models</li>
-            <li><strong>Applied AI in Healthcare &amp; Education</strong> — predictive modeling, intelligent tutoring systems, and AI-driven decision support</li>
-          </ul>
-        </section>
-
-        <section class="card" id="experience" aria-label="Experience">
-          <h2>Experience</h2>
-          <div class="timeline">
-            <article class="item">
-              <h3>Adjunct Faculty & AI Developer, Saint Louis University</h3>
-              <p class="meta">Aug 2024 - Present | St. Louis, MO</p>
-              <ul class="section-list">
-                <li>Developed complete course materials, syllabi, notebooks, derivations, Colab labs, and assessments for IS 5200, IS 5500, IS 5600, and AA 5750.</li>
-                <li>Taught 60+ students per semester through live coding and interactive activities, improving competency scores by 20% and project success by 35%.</li>
-                <li>Designed RAG plus multi-agent workflow modules with Supabase vector stores and HuggingFace plus OpenAI pipelines, raising completion rates from 60% to 95% across three cohorts.</li>
-                <li>Mentored 300+ students across 20+ capstone projects on full ML lifecycle practices, reducing dataset-induced errors by 25%.</li>
-              </ul>
-            </article>
-
-            <article class="item">
-              <h3>Technical Intern, AI & Workflow Automation, Saint Louis University</h3>
-              <p class="meta">Mar 2023 - Dec 2023 | St. Louis, MO</p>
-              <ul class="section-list">
-                <li>Built a Python-based priority routing engine that cut manual triage by 40% and improved SLA compliance by 30%.</li>
-                <li>Developed a CNN and ResNet solution for Lost-and-Found automation, reducing sorting time by 35% and improving matching accuracy by 28%.</li>
-              </ul>
-            </article>
-
-            <article class="item">
-              <h3>Associate Software Engineer, Qentelli Solutions Pvt Ltd</h3>
-              <p class="meta">Mar 2021 - Jul 2022 | Hyderabad, India</p>
-              <ul class="section-list">
-                <li>Integrated LSTM/GRU, random forest, gradient boosting, and CNN/ResNet models into QA pipelines, reducing defect false positives by about 18% and improving anomaly precision by about 22%.</li>
-                <li>Contributed to three enterprise applications serving 5K+ users in an Agile team, with unit and integration testing across releases.</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="card" id="projects" aria-label="Projects">
-          <h2>Selected Projects</h2>
-          <div class="timeline">
-            <article class="item">
-              <h3>Agentic RAG Automation</h3>
-              <p class="meta">Gmail, Google Drive, WhatsApp, OpenAI, LangChain, pgvector</p>
-              <p>Production multi-agent workflow using Gmail and Google Drive as private RAG knowledge sources, with automated context-aware email drafting and WhatsApp alerts for unresolved queries.</p>
-            </article>
-
-            <article class="item">
-              <h3>Research Retrieval Agent</h3>
-              <p class="meta">ArXiv, DuckDuckGo, OpenAI Function Calling</p>
-              <p>Autonomous multi-agent system that retrieves five or more research papers, extracts metadata, summarizes findings, and generates structured insights.</p>
-            </article>
-
-            <article class="item">
-              <h3>Show the Wire: Runtime Tool Calling</h3>
-              <p class="meta">LLM, Tool Calling, HuggingFace Spaces</p>
-              <p>Web demo where an LLM answers questions while discovering and calling real tools, such as stock price lookups and web search, from the server at runtime.</p>
-            </article>
-
-            <article class="item">
-              <h3>Food-101 Image Classifier</h3>
-              <p class="meta">ResNet-50, PyTorch, HuggingFace Hub, Gradio, torchvision</p>
-              <p>Fine-tuned ImageNet-pretrained ResNet-50 on 101K Food-101 images across 101 classes for 100 epochs, surpassing 80% accuracy and deploying a real-time Gradio demo on HuggingFace Spaces.</p>
-            </article>
-
-            <article class="item">
-              <h3>Apparel Recommendation Engine</h3>
-              <p class="meta">Keras, Word2Vec, TF-IDF, VGG-CNN, GPU</p>
-              <p>Content-based recommender over 180K+ Amazon apparel images benchmarking seven retrieval strategies, including TF-IDF, Word2Vec, and VGG-CNN visual features with GPU-accelerated K-Means segmentation.</p>
-            </article>
-          </div>
-
-          <div class="project-links" aria-label="HuggingFace external links">
-            <div class="actions">
-              <a class="button-link" href="https://huggingface.co/ChandraPrakashBathula" target="_blank" rel="noopener noreferrer">HuggingFace Profile</a>
-              <a class="button-link" href="https://huggingface.co/ChandraPrakashBathula/models" target="_blank" rel="noopener noreferrer">All Models</a>
-              <a class="button-link" href="https://huggingface.co/spaces/ChandraPrakashBathula" target="_blank" rel="noopener noreferrer">All Spaces</a>
-              <a class="button-link" href="https://huggingface.co/ChandraPrakashBathula/datasets" target="_blank" rel="noopener noreferrer">Datasets</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="card" id="skills" aria-label="Technical skills">
-          <h2>Technical Skills</h2>
-          <div class="skills">
-            <p><strong>Languages:</strong> Python, SQL, R</p>
-            <p><strong>ML/AI:</strong> PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, CNNs, ResNets, Vision Transformers, LSTMs, GRUs, Transformers, BERT, Gemma-7B, Word2Vec</p>
-            <p><strong>Generative AI:</strong> HuggingFace, OpenAI API, LangChain, RAG, Agentic RAG, Supabase pgvector, Pinecone, FAISS, Prompt Engineering</p>
-            <p><strong>Infrastructure:</strong> AWS (S3, EC2, Lambda, RDS), Docker, FastAPI, PostgreSQL, CI/CD, Git, HPC clusters, Agile/Scrum</p>
-          </div>
-          <div class="pill-group" aria-hidden="true">
-            <span class="pill">PyTorch</span>
-            <span class="pill">HuggingFace</span>
-            <span class="pill">LangChain</span>
-            <span class="pill">OpenAI API</span>
-            <span class="pill">Supabase pgvector</span>
-            <span class="pill">FAISS</span>
-            <span class="pill">FastAPI</span>
-            <span class="pill">Docker</span>
-            <span class="pill">Pinecone</span>
-          </div>
-        </section>
-
-        <section class="card" id="education" aria-label="Education">
-          <h2>Education</h2>
-          <div class="timeline">
-            <article class="item">
-              <h3>Saint Louis University, School for Professional Studies</h3>
-              <p class="meta">M.S. in Information Systems | GPA: 3.93/4.00 | May 2024 | St. Louis, MO</p>
-              <p>Awarded Distinction for Research Excellence and Distinguished Graduate recognition.</p>
-            </article>
-
-            <article class="item">
-              <h3>JB Institute of Engineering and Technology</h3>
-              <p class="meta">B.Tech, Electronics and Computer Engineering | Jun 2021 | Hyderabad, India</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="card" id="publications" aria-label="Publications and achievements">
-          <h2>Publications &amp; Achievements</h2>
-
-          <article class="item">
-            <h3>
-              Developing an Enterprise Application Tool to Discover Midwest Job Trends
-              <span style="font-weight:400; font-size:0.875rem; margin-left:8px;">
-                <a href="https://dl.acm.org/doi/abs/10.5555/3729857.3729866" target="_blank" rel="noopener noreferrer" title="ACM"><i class="fas fa-external-link-alt"></i>ACM</a>
-              </span>
-            </h3>
-            <p class="meta">First Author &mdash; <em>Journal of Computing Sciences in Colleges</em>, Vol. 40(6), pp. 75–89 &nbsp;&bull;&nbsp; ACM / CCSC Central Plains, Drake University &nbsp;&bull;&nbsp; 2025</p>
-            <ul class="section-list">
-              <li>Designed an end-to-end data pipeline ingesting and normalizing 50K+ job postings from multiple Midwest labor-market sources.</li>
-              <li>Built a predictive modeling framework (gradient boosting + NLP skill extraction) to surface regional hiring trends for career advisors and students.</li>
-            </ul>
-          </article>
-
-          <article class="item" style="margin-top:1rem;">
-            <h3>Distinction &amp; Distinguished Graduate Recognition</h3>
-            <p class="meta">Saint Louis University, School for Professional Studies &nbsp;&bull;&nbsp; 2024</p>
-            <ul class="section-list">
-              <li>Awarded Distinction for Research Excellence and Distinguished Graduate honors for MRP thesis and overall academic performance (GPA 3.93/4.00).</li>
-            </ul>
-          </article>
-        </section>
-      </main>
-    </div>
-
-    <p class="footer-note">Last updated September 2026</p>
-  </div>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Chandra Prakash Bathula",
-      "jobTitle": "AI/ML Engineer",
-      "email": "mailto:chandraprakash.bathula@slu.edu",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Saint Louis",
-        "addressRegion": "MO",
-        "addressCountry": "US"
-      },
-      "url": "https://chandraprakash-bathula.github.io/",
-      "sameAs": [
-        "https://github.com/ChandraPrakash-Bathula",
-        "https://www.linkedin.com/in/chandra-prakash-bathula/",
-        "https://medium.com/@ChandraPrakash-Bathula",
-        "https://huggingface.co/ChandraPrakashBathula",
-        "https://scholar.google.com/citations?user=PuvoWIwAAAAJ"
-      ]
-    }
-  </script>
-</body>
-</html> -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1651,8 +941,10 @@
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
+        <a href="#service">Service</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -1687,7 +979,7 @@
             <a class="button primary" href="#publications">View Publications</a>
             <a
               class="button"
-              href="Chandra_Prakash_Bathula__.pdf"
+              href="Chandra_Prakash_Bathula_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1700,7 +992,7 @@
         <div class="portrait-wrap">
           <div class="portrait-frame">
             <img
-              src="Profile.jpeg"
+              src="profile-web.jpg"
               alt="Portrait of Chandra Prakash Bathula"
               loading="eager"
             />
@@ -1757,6 +1049,9 @@
               <li>Image segmentation and convolution-attention hybrids</li>
               <li>Efficient model design and experimental analysis</li>
               <li>Multimodal learning and AI systems</li>
+              <li>Vision-language models and cross-modal alignment</li>
+              <li>Diffusion and environment-aware generative models</li>
+              <li>Video understanding and temporal consistency</li>
             </ul>
           </aside>
         </div>
@@ -1818,6 +1113,27 @@
               inspecting and understanding AI behavior.
             </p>
           </article>
+
+          <article class="research-card">
+            <div class="card-index">R05</div>
+            <h3>Vision-Language Representations</h3>
+            <p>
+              Vision-language models, robustness of cross-modal
+              representations, hard-negative training strategies and their
+              effect on alignment, and bridging representations across
+              vision-language architectures.
+            </p>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">R06</div>
+            <h3>Generative Models and Video</h3>
+            <p>
+              Diffusion models, environment-aware generative models, video
+              understanding, and temporal consistency, with a broader
+              interest in the mechanisms underlying visual representation.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -1848,7 +1164,8 @@
             </h3>
 
             <div class="publication-meta">
-              NeurIPS 2026 · TAE Workshop
+              NeurIPS 2026 · TAE Workshop (Workshop on Can We Trust AI
+              Evaluation?) · Chandra Prakash Bathula
             </div>
 
             <p>
@@ -1867,6 +1184,13 @@
                 rel="noopener noreferrer"
               >
                 NeurIPS ↗
+              </a>
+              <a
+                href="https://openreview.net/forum?id=7jEGZJUh4V"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OpenReview ↗
               </a>
             </div>
           </article>
@@ -1898,6 +1222,11 @@
     <span class="tag">QLoRA</span>
     <span class="tag">Evaluation</span>
   </div>
+
+  <div class="publication-links">
+    <a href="https://openreview.net/forum?id=doKkjRT1wm" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+    <a href="https://huggingface.co/spaces/ChandraPrakashBathula/finetuning-laboratory" target="_blank" rel="noopener noreferrer">Fine-Tuning Laboratory ↗</a>
+  </div>
 </article>
 
 <article class="publication">
@@ -1926,6 +1255,10 @@
     <span class="tag">Inference</span>
     <span class="tag">Interactive Learning</span>
     <span class="tag">Evaluation</span>
+  </div>
+
+  <div class="publication-links">
+    <a href="https://openreview.net/forum?id=bbnO9sqBqx" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
   </div>
 </article>
 
@@ -1957,6 +1290,11 @@
     <span class="tag">Verification Cost</span>
     <span class="tag">Performance Analysis</span>
   </div>
+
+  <div class="publication-links">
+    <a href="https://openreview.net/forum?id=nomdcKddrN" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+    <a href="https://huggingface.co/spaces/ChandraPrakashBathula/Speculative-Decoding" target="_blank" rel="noopener noreferrer">Speculative Decoding Playground ↗</a>
+  </div>
 </article>
 
           <article class="publication">
@@ -1981,6 +1319,12 @@
               pp. 75–89 · First Author
             </div>
 
+            <div class="publication-meta">
+              Chandra Prakash Bathula, Maria Weber · Proceedings of the 31st
+              Annual CCSC Central Plains Conference, Des Moines, Iowa,
+              April 2025 · DOI: 10.5555/3729857.3729866
+            </div>
+
             <p>
               An enterprise application and data pipeline for analyzing
               employment trends across the Midwest. The work includes job
@@ -1997,6 +1341,49 @@
                 Read Publication ↗
               </a>
             </div>
+          </article>
+
+          <article class="publication">
+            <div class="publication-top">
+              <div class="publication-type">Conference Submission · CVPR 2027</div>
+              <div class="publication-status">Under Review</div>
+            </div>
+
+            <h3>First-Author Manuscript</h3>
+
+            <div class="publication-meta">
+              Bathula, C. P., et al. · Submitted to Proceedings of the
+              IEEE/CVF Conference on Computer Vision and Pattern Recognition
+              (CVPR 2027)
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="publication-top">
+              <div class="publication-type">Manuscript · Target venue: ICCV</div>
+              <div class="publication-status">In Preparation</div>
+            </div>
+
+            <h3>Robustness in Vision-Language Representations</h3>
+
+            <p>
+              Investigating hard-negative training strategies and their
+              effects on cross-modal alignment.
+            </p>
+          </article>
+
+          <article class="publication">
+            <div class="publication-top">
+              <div class="publication-type">Manuscript · Target venue: ICCV</div>
+              <div class="publication-status">In Preparation</div>
+            </div>
+
+            <h3>Multimodal Representation Alignment</h3>
+
+            <p>
+              Research on multimodal representation alignment and bridging
+              across vision-language architectures.
+            </p>
           </article>
         </div>
 
@@ -2056,36 +1443,6 @@
           <article class="project">
             <div class="project-number">P02</div>
             <div>
-              <h3>Expert-Branch Convolutional Modules for Visual Segmentation</h3>
-              <p>
-                Experiments combining pretrained vision transformers with
-                convolutional expert branches, including standard,
-                deformable, and depthwise-separable convolutional operators.
-                Evaluated on CAMO, COD10K, and DSAD to study whether
-                convolutional feature processing improves segmentation
-                performance over a pretrained visual backbone.
-              </p>
-              <div class="tag-list">
-                <span class="tag">Image Segmentation</span>
-                <span class="tag">Deformable Convolution</span>
-                <span class="tag">Vision Transformers</span>
-                <span class="tag">PyTorch</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/ChandraPrakash-Bathula"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-number">P03</div>
-            <div>
               <h3>CIFAR-10 CNN Classifier</h3>
               <p>
                 A nine-layer convolutional neural network trained for
@@ -2119,7 +1476,7 @@
           </article>
 
           <article class="project">
-            <div class="project-number">P04</div>
+            <div class="project-number">P03</div>
             <div>
               <h3>Food-101 Image Classification</h3>
               <p>
@@ -2146,7 +1503,7 @@
           </article>
 
           <article class="project">
-            <div class="project-number">P05</div>
+            <div class="project-number">P04</div>
             <div>
               <h3>Self-Correcting Retrieval-Augmented Generation</h3>
               <p>
@@ -2169,12 +1526,19 @@
                 >
                   GitHub ↗
                 </a>
+                <a
+                  href="https://huggingface.co/spaces/ChandraPrakashBathula/Self-RAG"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo ↗
+                </a>
               </div>
             </div>
           </article>
 
           <article class="project">
-            <div class="project-number">P06</div>
+            <div class="project-number">P05</div>
             <div>
               <h3>Show the Wire: Interactive AI Tool-Calling Demonstration</h3>
               <p>
@@ -2207,10 +1571,122 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
+    <section class="section" id="teaching">
       <div class="container">
         <div class="section-heading">
           <div class="section-number">05 /</div>
+          <div>
+            <h2>Teaching</h2>
+            <p>
+              Adjunct Faculty, Saint Louis University – School for
+              Professional Studies · August 2024 – Present. Teaching
+              emphasizes implementation from first principles and the
+              development of working applications.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I teach graduate-level courses spanning software engineering,
+              artificial intelligence, machine learning, and modern AI
+              systems. I have developed and delivered hands-on instructional
+              material for deep learning, computer vision, natural language
+              processing, large language models, and retrieval-augmented
+              generation, with an emphasis on implementation,
+              experimentation, and understanding model behavior rather than
+              treating models as black-box tools.
+            </p>
+            <p>
+              I have mentored <strong>300+ graduate students</strong> and
+              supervised <strong>20+ capstone and research projects</strong>
+              across software engineering, machine learning, and applied AI.
+            </p>
+          </div>
+
+          <aside class="focus-panel">
+            <div class="panel-label">Courses taught</div>
+            <ul class="focus-list">
+              <li>IS-5500: Advanced Software Development</li>
+              <li>IS-5200: Software Development</li>
+              <li>IS-5600: Mobile &amp; Web Application Development</li>
+              <li>AA-5750: Contemporary Issues in Analytics</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="panel-label" style="margin-top: 40px;">
+          Selected interactive teaching resources
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="card-index">Computer Vision</div>
+            <h3>Convolutional Neural Networks (CNN) Interactive Demo</h3>
+            <div class="project-links">
+              <a href="https://convolutional-neural-networks.vercel.app/" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">Deep Learning</div>
+            <h3>Deep Learning Visualization Platform</h3>
+            <div class="project-links">
+              <a href="https://deep-viz-pro.vercel.app/" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">Retrieval-Augmented Generation</div>
+            <h3>RAG Interactive Demonstration</h3>
+            <div class="project-links">
+              <a href="https://rag-rho-blush.vercel.app/" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">Efficient LLM Inference</div>
+            <h3>Speculative Decoding Playground</h3>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/ChandraPrakashBathula/Speculative-Decoding" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">Parameter-Efficient Fine-Tuning</div>
+            <h3>Fine-Tuning Laboratory</h3>
+            <p>
+              Compares full fine-tuning, LoRA, and QLoRA on Qwen models.
+            </p>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/ChandraPrakashBathula/finetuning-laboratory" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">Retrieval &amp; LM Reasoning</div>
+            <h3>Self-RAG Demonstration</h3>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/ChandraPrakashBathula/Self-RAG" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <div class="card-index">LLM Interpretability</div>
+            <h3>Show the Wire</h3>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/ChandraPrakashBathula/show-the-wire" target="_blank" rel="noopener noreferrer">Open Demo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-number">06 /</div>
           <div>
             <h2>Experience</h2>
             <p>
@@ -2220,6 +1696,32 @@
         </div>
 
         <div class="experience-list">
+          <article class="experience">
+            <div>
+              <div class="date">Jul 2025 – Present</div>
+              <div class="experience-location">St. Louis, Missouri</div>
+            </div>
+
+            <div>
+              <h3>Web Application Developer, Transitional Work Administration (TWA)</h3>
+              <h4>Saint Louis University</h4>
+              <ul>
+                <li>
+                  Developed and maintain the SLU TWA website as part of a
+                  two-person engineering team, contributing to frontend and
+                  backend development, application infrastructure, and
+                  production deployment.
+                </li>
+                <li>
+                  Reduced AWS operating costs by 45% through infrastructure
+                  optimization, CloudWatch consolidation, and reducing
+                  unnecessary resource runtime. Continue to maintain and
+                  improve the application.
+                </li>
+              </ul>
+            </div>
+          </article>
+
           <article class="experience">
             <div>
               <div class="date">Aug 2024 – Present</div>
@@ -2249,6 +1751,51 @@
                   Mentor student capstone projects and guide implementation,
                   debugging, evaluation, and software delivery.
                 </li>
+                <li>
+                  Developed RAG Pipeline Studio, a web-based environment for
+                  experimenting with retrieval-augmented generation:
+                  multiple chunking strategies, embedding models, FAISS
+                  retrieval, UMAP visualizations, and local and cloud LLM
+                  inference. Used in graduate instruction to examine the
+                  effects of retrieval and model configurations.
+                </li>
+                <li>
+                  Conducted empirical experiments comparing convolutional
+                  neural networks and vision transformers, examining
+                  architectural differences and the effects of training and
+                  initialization.
+                </li>
+                <li>
+                  Experimented with full fine-tuning, LoRA, and QLoRA using
+                  Qwen models, and developed an interactive
+                  <a href="https://huggingface.co/spaces/ChandraPrakashBathula/finetuning-laboratory" target="_blank" rel="noopener noreferrer">Fine-Tuning Laboratory</a>
+                  to demonstrate and compare the approaches.
+                </li>
+                <li>
+                  Taught 300+ graduate students and guided 50+ capstone and
+                  research projects across software engineering, machine
+                  learning, and applied AI.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience">
+            <div>
+              <div class="date">Aug 2024 – Present</div>
+              <div class="experience-location">St. Louis, Missouri</div>
+            </div>
+
+            <div>
+              <h3>Machine Learning Research</h3>
+              <h4>Saint Louis University</h4>
+              <ul>
+                <li>
+                  Develop benchmarking infrastructure for network anomaly
+                  detection, evaluating 20+ machine learning models across
+                  8+ cyberattack categories using multiple datasets and
+                  attack simulation frameworks.
+                </li>
               </ul>
             </div>
           </article>
@@ -2261,8 +1808,27 @@
 
             <div>
               <h3>Technical Intern, AI & Workflow Automation</h3>
-              <h4>Saint Louis University</h4>
+              <h4>Saint Louis University – iPaaS &amp; ITS Global Grad</h4>
               <ul>
+                <li>
+                  Worked with university IT staff and students to identify
+                  service-management bottlenecks, define operational
+                  requirements, and develop technical proposals for SLU IT
+                  leadership.
+                </li>
+                <li>
+                  Prototyped a Python-based machine learning system for
+                  prioritizing and routing IT service requests across a
+                  workload exceeding 5,000 requests per month, targeting a
+                  40% reduction in manual triage and a 30% improvement in SLA
+                  compliance.
+                </li>
+                <li>
+                  Proposed a CNN-based image-classification system for the
+                  university Lost-and-Found service, targeting automated
+                  categorization and matching across more than 10,000
+                  monthly photographs.
+                </li>
                 <li>
                   Developed machine learning-assisted workflow automation
                   and priority-routing components to support operational
@@ -2304,6 +1870,25 @@
                   Collaborated with engineering teams to improve automated
                   analysis and application reliability.
                 </li>
+                <li>
+                  Developed desktop and web application components for TED
+                  (The Engineering Dashboard), an IT operations platform
+                  integrating SDLC tools, working on engineering analytics,
+                  KPI dashboards, and compliance-monitoring interfaces using
+                  Electron.js and Vue.js.
+                </li>
+                <li>
+                  Developed frontend components for MOBE, a mobile testing
+                  platform supporting multi-device test execution, codeless
+                  automation, and API inspection across enterprise
+                  applications.
+                </li>
+                <li>
+                  Improved application performance through lazy loading and
+                  Webpack 5 optimizations. Expanded Jest test coverage to 92%
+                  and contributed to a reported 25% improvement in release
+                  deployment efficiency.
+                </li>
               </ul>
             </div>
           </article>
@@ -2314,7 +1899,7 @@
     <section class="section" id="skills">
       <div class="container">
         <div class="section-heading">
-          <div class="section-number">06 /</div>
+          <div class="section-number">07 /</div>
           <div>
             <h2>Technical Skills</h2>
             <p>
@@ -2366,7 +1951,7 @@
     <section class="section" id="education">
       <div class="container">
         <div class="section-heading">
-          <div class="section-number">07 /</div>
+          <div class="section-number">08 /</div>
           <div>
             <h2>Education & Recognition</h2>
             <p>Academic background and selected distinctions.</p>
@@ -2379,6 +1964,7 @@
               <h3>Master of Science in Information Systems</h3>
               <p>Saint Louis University, School for Professional Studies</p>
               <p>GPA: 3.93 / 4.00</p>
+              <p>M.S. in Computer &amp; Information Sciences (as listed on CV) · Distinguished Graduate</p>
             </div>
             <div class="education-year">May 2024</div>
           </article>
@@ -2389,8 +1975,10 @@
                 Bachelor of Technology in Electronics and Computer Engineering
               </h3>
               <p>J.B. Institute of Engineering and Technology</p>
+              <p>Joginapally Bhaskar Institute of Engineering and Technology (JBIET), Hyderabad, India</p>
+              <p>CGPA: 7.14 / 10.00 · President, ECMIX Coding Skills Club</p>
             </div>
-            <div class="education-year">Jun 2021</div>
+            <div class="education-year">Jun 2017 – Jun 2021</div>
           </article>
         </div>
 
@@ -2399,6 +1987,56 @@
           <span class="award">Distinction for Research Excellence</span>
           <span class="award">First-Author Journal Publication</span>
           <span class="award">CCSC Central Plains Presentation · 2025</span>
+          <span class="award">Graduate Degree with Distinction · SLU, Class of 2024</span>
+          <span class="award">President, ECMIX Coding Skills Club · JBIET</span>
+          <span class="award">4 NeurIPS 2026 Acceptances</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="service">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-number">09 /</div>
+          <div>
+            <h2>Academic Service</h2>
+            <p>Conference and journal reviewing, and research evaluation.</p>
+          </div>
+        </div>
+
+        <div class="education-list">
+          <article class="education">
+            <div>
+              <h3>Reviewer, ICLR Workshop on Reliable Autonomy</h3>
+              <p>Conference Reviewing ·
+                <a href="https://openreview.net/group?id=ICLR.cc/2026/Workshop/Reliable_Autonomy" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+              </p>
+            </div>
+            <div class="education-year">2026</div>
+          </article>
+
+          <article class="education">
+            <div>
+              <h3>Reviewer, Journal of Agricultural Education</h3>
+              <p>Journal Reviewing ·
+                <a href="https://jae-online.org/index.php/jae/index" target="_blank" rel="noopener noreferrer">Journal website ↗</a>
+              </p>
+            </div>
+            <div class="education-year">2026</div>
+          </article>
+
+          <article class="education">
+            <div>
+              <h3>Poster Judge, CCSC: Central Plains Student Poster Competition 2025</h3>
+              <p>Drake University, Iowa</p>
+              <p>
+                Served as a judge evaluating undergraduate research posters in
+                computer science and applied computing, assessing research
+                contributions, technical quality, and presentation.
+              </p>
+            </div>
+            <div class="education-year">Apr 2025</div>
+          </article>
         </div>
       </div>
     </section>
@@ -2422,6 +2060,9 @@
               href="mailto:chandra.prakash.bathula@slu.edu"
             >
               Email Me ↗
+            </a>
+            <a class="button" href="mailto:chandu.bathula16@gmail.com">
+              chandu.bathula16@gmail.com ↗
             </a>
             <a
               class="button"
@@ -2465,6 +2106,11 @@
           target="_blank"
           rel="noopener noreferrer"
         >Medium</a>
+        <a
+          href="https://portfolio-chandra-prakash-bathulas-projects.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Portfolio</a>
       </div>
     </div>
   </footer>
